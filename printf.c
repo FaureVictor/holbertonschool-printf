@@ -17,6 +17,7 @@ int _printf(const char *format, ...)
 	int position = 0;
 	int printed;
 
+
 	if (format == NULL)
 	{
 		return (-1);
