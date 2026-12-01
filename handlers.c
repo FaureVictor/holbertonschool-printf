@@ -15,7 +15,7 @@ int handle_c(va_list list)
  * @str: string to print
  * Return: number of characters printed
  */
-int print_string(char *str)
+int print_string(const char *str)
 {
 	int i = 0;
 

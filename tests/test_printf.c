@@ -16,6 +16,12 @@ int main(void)
 		return (1);
 	if (_printf("[%s]\n", (char *)NULL) != 9)
 		return (1);
+	if (_printf("") != 0)
+		return (1);
+	if (_printf("%") != -1)
+		return (1);
+	if (_printf(NULL) != -1)
+		return (1);
 
 	return (0);
 }
