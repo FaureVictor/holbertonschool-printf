@@ -85,7 +85,7 @@ TO COMPLETE: adjust this list to match the files actually in the repository.
 
 ## Flowchart
 
-TO COMPLETE: add the flowchart image of `_printf` here (for example made with draw.io).
+<img width="1568" height="2080" alt="flow chart  print f" src="https://github.com/user-attachments/assets/ec94d95a-ad16-4b0b-a093-06b6d2fbf8e0" />
 
 ## Tests
 
