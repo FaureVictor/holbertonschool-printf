@@ -2,7 +2,7 @@
 #include "../main.h"
 
 /**
- * main - compares the project printf with the standard printf
+ * main - tests the project printf against the standard printf
  * Return: 0 on success, 1 on failure
  */
 int main(void)
