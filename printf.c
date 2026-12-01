@@ -1,4 +1,7 @@
 #include "main.h"
+#include <stdarg.h>
+#include <stddef.h>
+
 
 /**
  * _printf - produces output according to a format
@@ -14,9 +17,9 @@ int _printf(const char *format, ...)
 	int position = 0;
 
 	if (format == NULL)
-    {
+	{
 		return (-1);
-    }
+	}
 	va_start(list, format);
 	while (format[position] != '\0')
 	{
