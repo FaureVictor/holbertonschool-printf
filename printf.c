@@ -15,6 +15,8 @@ int _printf(const char *format, ...)
 	va_list list;
 	int counter = 0;
 	int position = 0;
+	int printed;
+
 
 	if (format == NULL)
 	{
@@ -24,7 +26,15 @@ int _printf(const char *format, ...)
 	while (format[position] != '\0')
 	{
 		if (format[position] != '%')
-			counter += _putchar(format[position]);
+		{
+			printed = _putchar(format[position]);
+			if (printed == -1)
+			{
+				va_end(list);
+				return (-1);
+			}
+			counter += printed;
+		}
 		else
 		{
 			position++;
@@ -34,15 +44,64 @@ int _printf(const char *format, ...)
 				return (-1);
 			}
 			if (format[position] == 'c')
-				counter += _putchar(va_arg(list, int));
+			{
+				printed = handle_c(list);
+				if (printed == -1)
+				{
+					va_end(list);
+					return (-1);
+				}
+				counter += printed;
+			}
 			else if (format[position] == 's')
-				counter += print_string(va_arg(list, char *));
+			{
+				printed = print_string(va_arg(list, char *));
+				if (printed == -1)
+				{
+					va_end(list);
+					return (-1);
+				}
+				counter += printed;
+			}
+			else if (format[position] == 'd' || format[position] == 'i')
+			{
+				printed = print_number(va_arg(list,int));
+				if (printed == -1)
+				{
+					va_end(list);
+					return (-1);
+				}	
+				counter += printed;
+			}
 			else if (format[position] == '%')
-				counter += _putchar('%');
+			{
+				printed = _putchar('%');
+				if (printed == -1)
+				{
+					va_end(list);
+					return (-1);
+				}
+				counter += printed;
+			}
 			else
 			{
-				counter += _putchar('%');
-				counter += _putchar(format[position]);
+				
+				printed = _putchar('%');
+				if (printed == -1)
+				{
+					va_end(list);
+					return (-1);
+				}
+				counter += printed;
+
+				printed = _putchar(format[position]);
+				if (printed == -1)
+				{
+					va_end(list);
+
+					return (-1);
+				}
+				counter += printed;
 			}
 		}
 		position++;
