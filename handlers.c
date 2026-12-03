@@ -47,8 +47,8 @@ int print_number(int n)
 
 	if(n < 0)
 	{
-		write('-', &n, 1);
-		n++;
+		_putchar('-');
+		count++;
 		num = n * -1;
 	}
 
@@ -57,6 +57,7 @@ int print_number(int n)
 	{
 		p = p * 10;
 	}
+
 	while (p > 0)
 	{
 		count = count + _putchar((num / p) + '0');
@@ -64,5 +65,4 @@ int print_number(int n)
 		p = p / 10;
 	}
 	return(count);
-
 }
