@@ -59,6 +59,8 @@ AxBhi
 | `%c` | Prints a character |
 | `%s` | Prints a string |
 | `%%` | Prints the `%` symbol |
+| `%d` | Prints a decimal integer |
+| `%i` | Prints a decimal integer |
 
 Flags, field width, precision and length modifiers are not handled.
 

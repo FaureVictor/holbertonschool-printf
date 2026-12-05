@@ -40,29 +40,34 @@ int print_string(const char *str)
  */
 int print_number(int n)
 {
-	int count;
-	int p;
-	int num;
-	count = 0;
+	unsigned int num;
+	unsigned int divisor;
+	int count = 0;
+	int printed;
 
-	if(n < 0)
+	if (n < 0)
 	{
-		write('-', &n, 1);
-		n++;
-		num = n * -1;
+		printed = _putchar('-');
+		if (printed == -1)
+			return (-1);
+		count += printed;
+		num = (unsigned int)(-(n + 1)) + 1;
 	}
+	else
+		num = (unsigned int)n;
 
-	p = 1;
-	while (num/p >= 10)
-	{
-		p = p * 10;
-	}
-	while (p > 0)
-	{
-		count = count + _putchar((num / p) + '0');
-		num = num %p;
-		p = p / 10;
-	}
-	return(count);
+	divisor = 1;
+	while (num / divisor >= 10)
+		divisor *= 10;
 
+	while (divisor > 0)
+	{
+		printed = _putchar((char)((num / divisor) + '0'));
+		if (printed == -1)
+			return (-1);
+		count += printed;
+		num %= divisor;
+		divisor /= 10;
+	}
+	return (count);
 }

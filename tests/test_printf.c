@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <limits.h>
 #include "../main.h"
 
 /**
@@ -21,6 +22,16 @@ int main(void)
 	if (_printf("%") != -1)
 		return (1);
 	if (_printf(NULL) != -1)
+		return (1);
+	custom_count = _printf("%d %i %d %d\n", 42, -42, 0, INT_MAX);
+	standard_count = printf("%d %i %d %d\n", 42, -42, 0, INT_MAX);
+	if (custom_count != standard_count)
+		return (1);
+	custom_count = _printf("%d\n", INT_MIN);
+	standard_count = printf("%d\n", INT_MIN);
+	if (custom_count != standard_count)
+		return (1);
+	if (_printf("%i %d\n", 10000, 10000) != 12)
 		return (1);
 
 	return (0);
