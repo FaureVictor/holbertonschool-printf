@@ -82,6 +82,7 @@ Flags, field width, precision and length modifiers are not handled.
 | `printf.c` | `_printf`: parses the format and dispatches conversions |
 | `handlers.c` | Handles `%c`, `%s`, `%d` and `%i` |
 | `putchar.c` | Writes one character with `_putchar` |
+| `man-3-printf` | Manual page for `_printf` |
 | `tests/` | Test programs for `_printf` and `_putchar` |
 | `README.md` | Project description and test instructions |
 
