@@ -84,8 +84,11 @@ Flags, field width, precision and length modifiers are not handled.
 TO COMPLETE: adjust this list to match the files actually in the repository.
 
 ## Flowchart
-
+Here is the first flow chart of printf in the first part of the project
 <img width="1568" height="2080" alt="flow chart  print f" src="https://github.com/user-attachments/assets/ec94d95a-ad16-4b0b-a093-06b6d2fbf8e0" />
+
+here is the final flow chart of printf (the one in the second part of the project)
+<img width="1568" height="1910" alt="flowchart_printf_2emepartieproj" src="https://github.com/user-attachments/assets/26373d69-6b5e-422d-b4f9-36836edeb76b" />
 
 ## Tests
 
