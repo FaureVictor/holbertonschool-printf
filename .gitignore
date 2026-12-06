@@ -4,3 +4,4 @@
 a.out
 core
 vgcore.*
+test_printf
