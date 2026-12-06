@@ -1,4 +1,5 @@
 #include "main.h"
+#include <unistd.h>
 
 /**
  * handle_c - handles the %c conversion
@@ -15,7 +16,7 @@ int handle_c(va_list list)
  * @str: string to print
  * Return: number of characters printed
  */
-int print_string(char *str)
+int print_string(const char *str)
 {
 	int i = 0;
 
@@ -30,4 +31,39 @@ int print_string(char *str)
 	}
 
 	return (i);
+}
+
+/**
+ * print_number - print a number for each %integers
+ * @n: the integer to print
+ * Return: number of characters printed
+ */
+int print_number(int n)
+{
+	int count; /** le compteur */
+	int p; /** puissance de 10 */
+	int num; /** le nombre à afficher */
+
+	if (n < 0)
+	{
+		count = count + _putchar('-');
+		num = -(long)n;
+	}
+	else
+	{
+		num = n;
+	}
+
+	p = 1;
+	while (num / p >= 10)
+	{
+		p = p * 10;
+	}
+	while (p > 0)
+	{
+		count = count + _putchar((num / p) % 10 + '0');
+		p = p / 10;
+	}
+
+	return (count);
 }
