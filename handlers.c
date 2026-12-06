@@ -40,30 +40,33 @@ int print_string(const char *str)
  */
 int print_number(int n)
 {
-	int count = 0; /** le compteur */
-	int p; /** puissance de 10 */
-	int num; /** le nombre à afficher */
+	unsigned int num;
+	unsigned int divisor;
+	int count = 0;
+	int printed;
 
 	if (n < 0)
 	{
-		count = count + _putchar('-');
-		num = -(long)n;
+		printed = _putchar('-');
+		if (printed == -1)
+			return (-1);
+		count += printed;
+		num = (unsigned int)(-(n + 1)) + 1;
 	}
 	else
-	{
-		num = n;
-	}
+		num = (unsigned int)n;
+	divisor = 1;
+	while (num / divisor >= 10)
+		divisor *= 10;
 
-	p = 1;
-	while (num / p >= 10)
+	while (divisor > 0)
 	{
-		p = p * 10;
+		printed = _putchar((char)((num / divisor) + '0'));
+		if (printed == -1)
+			return (-1);
+		count += printed;
+		num %= divisor;
+		divisor /= 10;
 	}
-	while (p > 0)
-	{
-		count = count + _putchar((num / p) % 10 + '0');
-		p = p / 10;
-	}
-
 	return (count);
 }

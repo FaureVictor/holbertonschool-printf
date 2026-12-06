@@ -65,12 +65,12 @@ int _printf(const char *format, ...)
 			}
 			else if (format[position] == 'd' || format[position] == 'i')
 			{
-				printed = print_number(va_arg(list,int));
+				printed = print_number(va_arg(list, int));
 				if (printed == -1)
 				{
 					va_end(list);
 					return (-1);
-				}	
+				}
 				counter += printed;
 			}
 			else if (format[position] == '%')
