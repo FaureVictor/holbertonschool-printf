@@ -40,7 +40,7 @@ int print_string(const char *str)
  */
 int print_number(int n)
 {
-	int count; /** le compteur */
+	int count = 0; /** le compteur */
 	int p; /** puissance de 10 */
 	int num; /** le nombre à afficher */
 
