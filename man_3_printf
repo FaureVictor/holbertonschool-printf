@@ -1,1 +1,40 @@
+man_3_printf
+printf manual :
 
+.TH _PRINTF 3 "December 2026" "1.0" "_printf manual"
+.SH NAME
+_printf \- print formatted output
+.SH SYNOPSIS
+.B #include "main.h"
+.PP
+.B int _printf(const char *format, ...);
+.SH DESCRIPTION
+.B _printf()
+prints the
+.I format
+string to the standard output. Each % followed by a specifier is
+replaced by the next argument:
+.TP
+.B %c
+a character
+.TP
+.B %s
+a string (null) if the string is NULL)
+.TP
+.B %d, %i
+a signed integer
+.TP
+.B %%
+a % sign
+.SH RETURN VALUE
+The number of character printed, or -1 for error
+(for example if .I format is NULL).
+.SH EXAMPLE
+.nf
+_printf("%s is %d years old\\n", "Bob", 20);
+.fi
+print: Bob is 20 years old
+.SH SEE ALSO
+.BR printf (3)
+.SH AUTHOR
+See the AUTHORS file.
